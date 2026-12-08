@@ -148,7 +148,7 @@
   .field{display:block;margin-bottom:.9rem}
   .field span{display:block;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
     color:var(--muted);font-weight:600;margin-bottom:.35rem}
-  input[type=text],input[type=password],textarea,select.editor-lang{
+  input[type=text],input[type=password],textarea,select.editor-lang,#f-lang,#f-format{
     width:100%;padding:.72rem .9rem;border-radius:10px;border:1px solid var(--line-strong);
     background:color-mix(in srgb,var(--bg2) 82%,transparent);color:var(--ink);font:inherit;font-size:.92rem;
     outline:none;transition:border-color .18s,box-shadow .18s}
@@ -610,7 +610,7 @@ function viewAdmin(){
             <input type="text" id="f-title" value="${editing ? esc(editing.title) : ""}"></label>
           <label class="field" style="flex:0 0 120px"><span>${t("lang")}</span>
             <select id="f-lang">${Object.keys(LOCALES).map(l=>`<option value="${l}" ${editing&&editing.lang===l?"selected":""}>${l}</option>`).join("")}</select></label>
-          <label class="field" style="flex:0 0 110px"><span>${t("format")}</span>
+          <label class="field" style="flex:0 0 140px"><span>${t("format")}</span>
             <select id="f-format">
               <option value="md" ${!editing||editing.format==="md"?"selected":""}>Markdown</option>
               <option value="org" ${editing&&editing.format==="org"?"selected":""}>Org</option>
