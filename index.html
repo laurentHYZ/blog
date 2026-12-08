@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="abyss">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal Bleu — articles</title>
+<meta name="description" content="Journal Bleu — articles sur l'océan, la technologie marine et les gens qui construisent sur la mer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ---- theme tokens: same five palettes as /work/academy ---- */
+  :root{
+    --bg:#04090f; --bg2:#0b1a2a; --ink:#e9f5ff; --muted:#8fabc4;
+    --accent:#5fd0ff; --warm:#ffd08a;
+    --line:rgba(120,196,255,.14); --line-strong:rgba(120,196,255,.28);
+    --glow:rgba(95,208,255,.16);
+  }
+  html[data-theme="lagoon"]{
+    --bg:#04161a; --bg2:#062a2f; --ink:#eafaf4; --muted:#8fb8ad;
+    --accent:#63e6b8; --warm:#ffca7a;
+    --line:rgba(99,230,184,.16); --line-strong:rgba(99,230,184,.32);
+    --glow:rgba(99,230,184,.16);
+  }
+  html[data-theme="drift"]{
+    --bg:#060a1c; --bg2:#0c1430; --ink:#eaf0ff; --muted:#97a6c8;
+    --accent:#8fb0ff; --warm:#ff9d7a;
+    --line:rgba(143,176,255,.16); --line-strong:rgba(143,176,255,.3);
+    --glow:rgba(143,176,255,.16);
+  }
+  html[data-theme="shoal"]{
+    --bg:#01111a; --bg2:#04242f; --ink:#e8fcff; --muted:#89b6c4;
+    --accent:#57e6dd; --warm:#ffd9a0;
+    --line:rgba(87,230,221,.16); --line-strong:rgba(87,230,221,.32);
+    --glow:rgba(87,230,221,.16);
+  }
+  html[data-theme="dusk"]{
+    --bg:#0a0918; --bg2:#1a1233; --ink:#fdf1e6; --muted:#b3a0b6;
+    --accent:#ffb562; --warm:#ff8f6b;
+    --line:rgba(255,181,98,.16); --line-strong:rgba(255,181,98,.32);
+    --glow:rgba(255,181,98,.16);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    transition:background .4s ease,color .4s ease}
+  h1,h2,h3,h4{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.015em;margin:0;line-height:1.16}
+  a{color:inherit}
+  .wrap{width:min(980px,90vw);margin-inline:auto}
+
+  header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 84%,transparent);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:70px}
+  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:Fraunces,serif;
+    font-size:1.08rem;white-space:nowrap}
+  .nav-right{display:flex;align-items:center;gap:.5rem}
+  .chipbar{display:flex;align-items:center;gap:.3rem;padding:.24rem;border-radius:999px;
+    border:1px solid var(--line-strong);background:rgba(255,255,255,.05)}
+  .chipbar button{appearance:none;border:1px solid transparent;cursor:pointer;font:inherit;font-size:.74rem;
+    padding:.38rem .6rem;border-radius:999px;background:transparent;color:var(--muted);
+    display:flex;align-items:center;gap:.36rem;transition:background .2s,color .2s,border-color .2s}
+  .chipbar button:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+  .chipbar button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 22%,transparent);
+    border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink);font-weight:600}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:0 0 9px currentColor}
+
+  select.lang{appearance:none;font:inherit;font-size:.78rem;padding:.46rem 1.7rem .46rem .7rem;
+    border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);
+    color:var(--ink);cursor:pointer;outline:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;
+    background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  select.lang option{background:var(--bg2);color:var(--ink)}
+
+  .btn{display:inline-flex;align-items:center;gap:.45rem;padding:.68rem 1.15rem;border-radius:999px;
+    text-decoration:none;font-size:.88rem;font-weight:500;border:1px solid var(--line-strong);
+    background:rgba(255,255,255,.05);color:var(--ink);cursor:pointer;font-family:inherit;
+    transition:transform .18s,background .18s,border-color .18s}
+  .btn:hover{transform:translateY(-1px);border-color:var(--accent);background:rgba(255,255,255,.09)}
+  .btn.solid{background:var(--accent);color:#03202f;border-color:var(--accent);font-weight:600}
+  .btn.solid:hover{filter:brightness(1.07);background:var(--accent)}
+  .btn.small{padding:.42rem .8rem;font-size:.78rem}
+  .btn.danger{color:var(--warm);border-color:color-mix(in srgb,var(--warm) 35%,transparent)}
+
+  main{padding:3.4rem 0 5rem;min-height:60vh}
+  .hero{padding:1.4rem 0 2.6rem;max-width:60ch}
+  .eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.7rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 1rem}
+  .eyebrow::before{content:"";width:24px;height:1px;background:currentColor;opacity:.65}
+  .hero h1{font-size:clamp(2.1rem,4.4vw,3.2rem)}
+  .hero p{color:var(--muted);margin:1rem 0 0;font-size:1rem;max-width:52ch}
+
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.8rem}
+  .filters button{appearance:none;font:inherit;font-size:.78rem;padding:.4rem .8rem;border-radius:999px;
+    border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+  .filters button[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);
+    background:color-mix(in srgb,var(--accent) 12%,transparent)}
+
+  .cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .card{display:flex;flex-direction:column;gap:.6rem;padding:1.5rem;border-radius:16px;text-decoration:none;
+    border:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 90%,transparent),color-mix(in srgb,var(--bg) 90%,transparent));
+    transition:transform .2s,border-color .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);border-color:var(--line-strong);
+    box-shadow:0 26px 60px -46px var(--glow)}
+  .card .meta{display:flex;gap:.6rem;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);font-weight:600}
+  .card .meta .lang-tag{color:var(--warm)}
+  .card h3{font-size:1.24rem;line-height:1.28}
+  .card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+  .card .more{font-size:.8rem;color:var(--accent);font-weight:500}
+
+  .empty{padding:3rem 0;color:var(--muted);text-align:center}
+
+  /* article */
+  article.post{max-width:70ch}
+  article.post header{position:static;background:none;backdrop-filter:none;border:0;height:auto}
+  .post .meta{display:flex;gap:.7rem;flex-wrap:wrap;font-size:.72rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:1rem}
+  .post h1{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:1.1rem}
+  .prose{color:color-mix(in srgb,var(--ink) 88%,var(--muted));font-size:1.02rem}
+  .prose h2{font-size:1.5rem;margin:2.2rem 0 .8rem;color:var(--ink)}
+  .prose h3{font-size:1.2rem;margin:1.7rem 0 .6rem;color:var(--ink)}
+  .prose p{margin:0 0 1.15rem}
+  .prose a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+  .prose a:hover{border-bottom-color:var(--accent)}
+  .prose ul,.prose ol{margin:0 0 1.15rem;padding-left:1.3rem}
+  .prose li{margin:.3rem 0}
+  .prose blockquote{margin:1.4rem 0;padding:.3rem 0 .3rem 1.1rem;border-left:2px solid var(--accent);color:var(--muted)}
+  .prose code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;
+    background:rgba(255,255,255,.07);padding:.12em .38em;border-radius:5px}
+  .prose pre{background:color-mix(in srgb,#000 55%,var(--bg2));border:1px solid var(--line);
+    border-radius:12px;padding:1rem 1.1rem;overflow:auto;margin:0 0 1.2rem}
+  .prose pre code{background:none;padding:0;font-size:.85rem;line-height:1.6}
+  .prose hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+  .prose img{max-width:100%;border-radius:12px}
+  .backlink{display:inline-flex;align-items:center;gap:.4rem;font-size:.84rem;color:var(--muted);
+    text-decoration:none;margin-bottom:1.6rem}
+  .backlink:hover{color:var(--ink)}
+
+  /* admin */
+  .login{max-width:380px;margin:2rem auto;padding:2rem;border:1px solid var(--line);border-radius:18px;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 92%,transparent),color-mix(in srgb,var(--bg) 90%,transparent))}
+  .login h2{font-size:1.5rem;margin-bottom:.3rem}
+  .login p{color:var(--muted);font-size:.86rem;margin:.4rem 0 1.4rem}
+  .field{display:block;margin-bottom:.9rem}
+  .field span{display:block;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin-bottom:.35rem}
+  input[type=text],input[type=password],textarea,select.editor-lang{
+    width:100%;padding:.72rem .9rem;border-radius:10px;border:1px solid var(--line-strong);
+    background:color-mix(in srgb,var(--bg2) 82%,transparent);color:var(--ink);font:inherit;font-size:.92rem;
+    outline:none;transition:border-color .18s,box-shadow .18s}
+  input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+  textarea{min-height:320px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;line-height:1.6}
+  .admin-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+  .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+  .panel{border:1px solid var(--line);border-radius:14px;padding:1.1rem;background:color-mix(in srgb,var(--bg2) 70%,transparent)}
+  .panel h4{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+  .row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:flex-end}
+  .row .field{flex:1 1 220px;margin:0}
+  .hint{font-size:.76rem;color:var(--muted);opacity:.85;margin:.6rem 0 0}
+  .msg{font-size:.84rem;margin:.8rem 0 0;min-height:1.2em;color:var(--accent)}
+  .admin-list{display:grid;gap:.6rem;margin-top:1rem}
+  .admin-item{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+    padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;font-size:.88rem}
+  .admin-item small{color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:1.8rem 0;font-size:.78rem;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .admin-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    .nav{height:auto;padding:.7rem 0;flex-wrap:wrap;gap:.6rem}
+    .chipbar button span.label{display:none}
+    .chipbar{padding:.2rem}
+    .chipbar button{padding:.4rem .5rem}
+    .brand{font-size:1rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#/"><span id="brand-name">Journal Bleu</span></a>
+    <div class="nav-right">
+      <div class="chipbar" id="theme-bar" role="group" aria-label="Thème"></div>
+      <select class="lang" id="lang-select" aria-label="Langue"></select>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="view"></div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> <span class="brand-foot">Journal Bleu</span></span>
+    <span id="foot-links"></span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   1. i18n — same seven locales as /work/chalucet
+   ============================================================ */
+const I18N = {
+  fr:{
+    brand:"Journal Bleu",
+    nav_admin:"Admin", back:"← Tous les articles", read:"Lire l'article",
+    latest:"Derniers articles", empty:"Aucun article pour cette langue pour le moment.",
+    all:"Toutes les langues", minread:"min de lecture", by:"par",
+    login_title:"Connexion administrateur", login_sub:"Réservé à l'auteur du blog.",
+    username:"Identifiant", password:"Mot de passe", signin:"Se connecter", logout:"Se déconnecter",
+    bad_creds:"Identifiant ou mot de passe incorrect.",
+    editor:"Éditeur", new_post:"Nouvel article", title:"Titre", lang:"Langue",
+    format:"Format", body:"Contenu", preview:"Aperçu", publish:"Publier", update:"Mettre à jour",
+    saved:"Article enregistré dans ce navigateur.",
+    need_title:"Donnez un titre à l'article.", need_body:"Le contenu est vide.",
+    local_note:"Les articles publiés ici sont enregistrés dans ce navigateur. Exportez le JSON et commitez-le pour les rendre publics.",
+    export:"Exporter le JSON", import:"Importer le JSON", del:"Supprimer", confirm_del:"Supprimer cet article ?",
+    posts:"Articles publiés", preview_empty:"L'aperçu apparaîtra ici.",
+    theme:"Thème", words:"mots", updated:"mis à jour"
+  },
+  en:{
+    brand:"Blue Ocean Journal",
+    nav_admin:"Admin", back:"← All articles", read:"Read article",
+    latest:"Latest articles", empty:"No articles in this language yet.",
+    all:"All languages", minread:"min read", by:"by",
+    login_title:"Administrator sign-in", login_sub:"For the blog author only.",
+    username:"Username", password:"Password", signin:"Sign in", logout:"Sign out",
+    bad_creds:"Wrong username or password.",
+    editor:"Editor", new_post:"New article", title:"Title", lang:"Language",
+    format:"Format", body:"Content", preview:"Preview", publish:"Publish", update:"Update",
+    saved:"Article saved in this browser.",
+    need_title:"Give the article a title.", need_body:"The content is empty.",
+    local_note:"Articles published here are stored in this browser. Export the JSON and commit it to make them public.",
+    export:"Export JSON", import:"Import JSON", del:"Delete", confirm_del:"Delete this article?",
+    posts:"Published articles", preview_empty:"The preview will appear here.",
+    theme:"Theme", words:"words", updated:"updated"
+  },
+  ru:{
+    brand:"Голубой журнал",
+    nav_admin:"Админ", back:"← Все статьи", read:"Читать статью",
+    latest:"Последние статьи", empty:"Пока нет статей на этом языке.",
+    all:"Все языки", minread:"мин чтения", by:"автор",
+    login_title:"Вход администратора", login_sub:"Только для автора блога.",
+    username:"Логин", password:"Пароль", signin:"Войти", logout:"Выйти",
+    bad_creds:"Неверный логин или пароль.",
+    editor:"Редактор", new_post:"Новая статья", title:"Заголовок", lang:"Язык",
+    format:"Формат", body:"Текст", preview:"Предпросмотр", publish:"Опубликовать", update:"Обновить",
+    saved:"Статья сохранена в этом браузере.",
+    need_title:"Введите заголовок.", need_body:"Текст пуст.",
+    local_note:"Статьи хранятся в этом браузере. Экспортируйте JSON и закоммитьте его, чтобы они стали публичными.",
+    export:"Экспорт JSON", import:"Импорт JSON", del:"Удалить", confirm_del:"Удалить статью?",
+    posts:"Опубликованные статьи", preview_empty:"Здесь появится предпросмотр.",
+    theme:"Тема", words:"слов", updated:"обновлено"
+  },
+  zh:{
+    brand:"蓝色海洋日志",
+    nav_admin:"管理", back:"← 全部文章", read:"阅读全文",
+    latest:"最新文章", empty:"该语言暂无文章。",
+    all:"所有语言", minread:"分钟阅读", by:"作者",
+    login_title:"管理员登录", login_sub:"仅限博客作者。",
+    username:"用户名", password:"密码", signin:"登录", logout:"退出",
+    bad_creds:"用户名或密码错误。",
+    editor:"编辑器", new_post:"新文章", title:"标题", lang:"语言",
+    format:"格式", body:"正文", preview:"预览", publish:"发布", update:"更新",
+    saved:"文章已保存在此浏览器中。",
+    need_title:"请填写标题。", need_body:"正文为空。",
+    local_note:"文章保存在此浏览器中。请导出 JSON 并提交，才能对所有人可见。",
+    export:"导出 JSON", import:"导入 JSON", del:"删除", confirm_del:"删除这篇文章？",
+    posts:"已发布文章", preview_empty:"预览将显示在这里。",
+    theme:"主题", words:"字", updated:"更新于"
+  },
+  ja:{
+    brand:"ブルーオーシャン・ジャーナル",
+    nav_admin:"管理", back:"← 記事一覧", read:"記事を読む",
+    latest:"最新の記事", empty:"この言語の記事はまだありません。",
+    all:"すべての言語", minread:"分で読めます", by:"著者",
+    login_title:"管理者ログイン", login_sub:"ブログの著者のみ。",
+    username:"ユーザー名", password:"パスワード", signin:"ログイン", logout:"ログアウト",
+    bad_creds:"ユーザー名またはパスワードが違います。",
+    editor:"エディタ", new_post:"新しい記事", title:"タイトル", lang:"言語",
+    format:"形式", body:"本文", preview:"プレビュー", publish:"公開", update:"更新",
+    saved:"このブラウザに保存しました。",
+    need_title:"タイトルを入力してください。", need_body:"本文が空です。",
+    local_note:"記事はこのブラウザに保存されます。公開するには JSON を書き出してコミットしてください。",
+    export:"JSON を書き出す", import:"JSON を読み込む", del:"削除", confirm_del:"この記事を削除しますか？",
+    posts:"公開済みの記事", preview_empty:"ここにプレビューが表示されます。",
+    theme:"テーマ", words:"語", updated:"更新"
+  },
+  fi:{
+    brand:"Sininen valtameri -lehti",
+    nav_admin:"Ylläpito", back:"← Kaikki artikkelit", read:"Lue artikkeli",
+    latest:"Uusimmat artikkelit", empty:"Tällä kielellä ei ole vielä artikkeleita.",
+    all:"Kaikki kielet", minread:"min lukuaika", by:"kirjoittaja",
+    login_title:"Ylläpitäjän kirjautuminen", login_sub:"Vain blogin kirjoittajalle.",
+    username:"Käyttäjänimi", password:"Salasana", signin:"Kirjaudu", logout:"Kirjaudu ulos",
+    bad_creds:"Väärä käyttäjänimi tai salasana.",
+    editor:"Editori", new_post:"Uusi artikkeli", title:"Otsikko", lang:"Kieli",
+    format:"Muoto", body:"Sisältö", preview:"Esikatselu", publish:"Julkaise", update:"Päivitä",
+    saved:"Artikkeli tallennettu tähän selaimeen.",
+    need_title:"Anna artikkelille otsikko.", need_body:"Sisältö on tyhjä.",
+    local_note:"Artikkelit tallennetaan tähän selaimeen. Vie JSON ja committaa se, jotta ne näkyvät kaikille.",
+    export:"Vie JSON", import:"Tuo JSON", del:"Poista", confirm_del:"Poistetaanko tämä artikkeli?",
+    posts:"Julkaistut artikkelit", preview_empty:"Esikatselu näkyy tässä.",
+    theme:"Teema", words:"sanaa", updated:"päivitetty"
+  },
+  th:{
+    brand:"วารสารทะเลสีคราม",
+    nav_admin:"ผู้ดูแล", back:"← บทความทั้งหมด", read:"อ่านบทความ",
+    latest:"บทความล่าสุด", empty:"ยังไม่มีบทความในภาษานี้",
+    all:"ทุกภาษา", minread:"นาทีในการอ่าน", by:"โดย",
+    login_title:"เข้าสู่ระบบผู้ดูแล", login_sub:"สำหรับผู้เขียนบล็อกเท่านั้น",
+    username:"ชื่อผู้ใช้", password:"รหัสผ่าน", signin:"เข้าสู่ระบบ", logout:"ออกจากระบบ",
+    bad_creds:"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง",
+    editor:"ตัวแก้ไข", new_post:"บทความใหม่", title:"หัวเรื่อง", lang:"ภาษา",
+    format:"รูปแบบ", body:"เนื้อหา", preview:"ตัวอย่าง", publish:"เผยแพร่", update:"อัปเดต",
+    saved:"บันทึกบทความในเบราว์เซอร์นี้แล้ว",
+    need_title:"กรุณาใส่หัวเรื่อง", need_body:"เนื้อหาว่างเปล่า",
+    local_note:"บทความถูกเก็บในเบราว์เซอร์นี้ ส่งออก JSON แล้วคอมมิตเพื่อให้ทุกคนเห็น",
+    export:"ส่งออก JSON", import:"นำเข้า JSON", del:"ลบ", confirm_del:"ลบบทความนี้หรือไม่?",
+    posts:"บทความที่เผยแพร่", preview_empty:"ตัวอย่างจะแสดงที่นี่",
+    theme:"ธีม", words:"คำ", updated:"อัปเดต"
+  }
+};
+const LOCALES = {fr:"fr-FR", en:"en-GB", ru:"ru-RU", zh:"zh-CN", ja:"ja-JP", fi:"fi-FI", th:"th-TH"};
+const LANG_NAMES = {fr:"Français", en:"English", ru:"Русский", zh:"中文", ja:"日本語", fi:"Suomi", th:"ไทย"};
+
+/* ============================================================
+   2. Markdown / org-mode --> HTML
+   ============================================================ */
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function inline(s){
+  let t = esc(s);
+  t = t.replace(/`([^`]+)`/g, (m,c)=>`<code>${c}</code>`);
+  t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m,a,u)=>`<img src="${u}" alt="${a}">`);
+  t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m,a,u)=>`<a href="${u}" rel="noopener">${a}</a>`);
+  t = t.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
+  t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  t = t.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+  t = t.replace(/(^|[^_])_([^_\n]+)_/g, "$1<em>$2</em>");
+  t = t.replace(/~~([^~]+)~~/g, "<del>$1</del>");
+  return t;
+}
+function orgToMarkdown(src){
+  const lines = src.replace(/\r/g,"").split("\n");
+  const out = []; let inSrc = false; const srcBuf = [];
+  for (let raw of lines){
+    if (/^#\+BEGIN_SRC/i.test(raw)){ inSrc = true; srcBuf.length = 0; continue; }
+    if (/^#\+END_SRC/i.test(raw)){ inSrc = false; out.push("```"); out.push(...srcBuf); out.push("```"); continue; }
+    if (inSrc){ srcBuf.push(raw); continue; }
+    if (/^#\+(TITLE|AUTHOR|DATE|OPTIONS|STARTUP|DESCRIPTION):/i.test(raw)) continue;
+
+    let line = raw
+      .replace(/\[\[([^\]]+)\]\[([^\]]+)\]\]/g, "[$2]($1)")
+      .replace(/\[\[([^\]]+)\]\]/g, (m,u)=>`[${u}](${u})`)
+      .replace(/=([^=\s][^=]*)=/g, "`$1`")
+      .replace(/~([^~\s][^~]*)~/g, "`$1`");
+
+    const h = line.match(/^(\*+)\s+(.*)$/);
+    if (h) { line = "#".repeat(h[1].length) + " " + h[2]; }
+    else {
+      line = line
+        .replace(/^\s*[-+]\s+/, m => m.replace(/\s+/g," ").replace(/[-+]/,"-"))
+        .replace(/^\s*\d+[.)]\s+/, m => m);
+      // org bold (*text*) must be converted BEFORE italics (/text/), otherwise the
+      // freshly created *text* from an italic would be re-read as bold
+      line = line.replace(/(^|\s)\*([^*\n]+)\*(?=\s|$)/g, "$1**$2**");
+      line = line.replace(/(^|[\s(])\/([^/\n]+)\//g, "$1*$2*");
+    }
+    out.push(line);
+  }
+  if (inSrc && srcBuf.length){ out.push("```"); out.push(...srcBuf); out.push("```"); }
+  return out.join("\n");
+}
+function mdToHtml(src){
+  const lines = src.replace(/\r/g,"").split("\n");
+  let html = [], i = 0, listType = null, inQuote = false;
+  const closeList = () => { if (listType){ html.push(`</${listType}>`); listType = null; } };
+  const closeQuote = () => { if (inQuote){ html.push("</blockquote>"); inQuote = false; } };
+  const openList = (t) => { if (listType !== t){ closeList(); html.push(`<${t}>`); listType = t; } };
+
+  while (i < lines.length){
+    let line = lines[i];
+
+    if (/^```/.test(line)){
+      closeList(); closeQuote();
+      const buf = []; i++;
+      while (i < lines.length && !/^```/.test(lines[i])){ buf.push(lines[i]); i++; }
+      i++;
+      html.push(`<pre><code>${esc(buf.join("\n"))}</code></pre>`);
+      continue;
+    }
+    if (!line.trim()){ closeList(); closeQuote(); i++; continue; }
+
+    let m = line.match(/^(#{1,6})\s+(.*)$/);
+    if (m){ closeList(); closeQuote(); const l = Math.min(m[1].length+1, 4);
+      html.push(`<h${l}>${inline(m[2])}</h${l}>`); i++; continue; }
+
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(line.trim())){ closeList(); closeQuote(); html.push("<hr>"); i++; continue; }
+
+    if (/^>\s?/.test(line)){
+      closeList();
+      if (!inQuote){ html.push("<blockquote>"); inQuote = true; }
+      html.push(`<p>${inline(line.replace(/^>\s?/,""))}</p>`); i++; continue;
+    }
+    closeQuote();
+
+    m = line.match(/^\s*[-*+]\s+(.*)$/);
+    if (m){ openList("ul"); html.push(`<li>${inline(m[1])}</li>`); i++; continue; }
+    m = line.match(/^\s*\d+[.)]\s+(.*)$/);
+    if (m){ openList("ol"); html.push(`<li>${inline(m[1])}</li>`); i++; continue; }
+
+    // paragraph: gather until blank / block start
+    const para = [line]; i++;
+    while (i < lines.length && lines[i].trim() &&
+           !/^(#{1,6}\s|```|>\s?|\s*[-*+]\s|\s*\d+[.)]\s)/.test(lines[i])){ para.push(lines[i]); i++; }
+    html.push(`<p>${inline(para.join(" "))}</p>`);
+  }
+  closeList(); closeQuote();
+  return html.join("\n");
+}
+function renderBody(body, format){
+  return mdToHtml(format === "org" ? orgToMarkdown(body) : body);
+}
+function excerptOf(html, n=150){
+  const text = html.replace(/<h[1-4]>[\s\S]*?<\/h[1-4]>/g," ").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+  return text.length > n ? text.slice(0, n).trim() + "…" : text;
+}
+function slugify(s){
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9\u0400-\u04ff\u4e00-\u9fff\u0e00-\u0e7f]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60) || "article";
+}
+
+/* ============================================================
+   3. State, storage
+   ============================================================ */
+const KEY_POSTS = "boa-blog-posts";
+const KEY_THEME = "boa-blog-theme";
+const KEY_LANG  = "boa-blog-lang";
+const KEY_AUTH  = "boa-blog-auth";
+const ADMIN = { user: "admin", pass: "fjgh" };
+
+const state = {
+  lang: localStorage.getItem(KEY_LANG) || "fr",
+  theme: localStorage.getItem(KEY_THEME) || "abyss",
+  posts: [],
+  filter: "all",
+  authed: sessionStorage.getItem(KEY_AUTH) === "1",
+  editing: null
+};
+const t = k => (I18N[state.lang] || I18N.en)[k] || I18N.en[k] || k;
+
+async function loadPosts(){
+  let seed = [];
+  try {
+    const res = await fetch("content/posts.json", {cache:"no-store"});
+    if (res.ok) seed = await res.json();
+  } catch(e){ /* first run or file:// */ }
+  let local = [];
+  try { local = JSON.parse(localStorage.getItem(KEY_POSTS) || "[]"); } catch(e){}
+  const bySlug = new Map();
+  seed.forEach(p => bySlug.set(p.slug, p));
+  local.forEach(p => bySlug.set(p.slug, p));
+  state.posts = [...bySlug.values()].sort((a,b)=> (b.date||"").localeCompare(a.date||""));
+}
+function savePosts(){
+  try { localStorage.setItem(KEY_POSTS, JSON.stringify(state.posts)); } catch(e){}
+}
+
+/* ============================================================
+   4. Chrome: themes, languages
+   ============================================================ */
+const THEMES = [
+  ["abyss","#5fd0ff"],["lagoon","#63e6b8"],["drift","#8fb0ff"],["shoal","#57e6dd"],["dusk","#ffb562"]
+];
+function buildChrome(){
+  const bar = document.getElementById("theme-bar");
+  bar.innerHTML = THEMES.map(([id,c]) =>
+    `<button type="button" data-theme-set="${id}" title="${id}"><span class="dot" style="background:${c};color:${c}"></span><span class="label">${id[0].toUpperCase()+id.slice(1)}</span></button>`
+  ).join("");
+  bar.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themeSet)));
+
+  const sel = document.getElementById("lang-select");
+  sel.innerHTML = Object.keys(LOCALES).map(l => `<option value="${l}">${LANG_NAMES[l]}</option>`).join("");
+  sel.value = state.lang;
+  sel.addEventListener("change", () => setLang(sel.value));
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.querySelectorAll(".brand-foot").forEach(e => e.textContent = t("brand"));
+}
+function setTheme(id){
+  state.theme = id;
+  document.documentElement.setAttribute("data-theme", id);
+  localStorage.setItem(KEY_THEME, id);
+  document.getElementById("theme-bar").querySelectorAll("button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.themeSet === id)));
+}
+function setLang(id){
+  state.lang = id;
+  localStorage.setItem(KEY_LANG, id);
+  document.documentElement.lang = id;
+  document.getElementById("brand-name").textContent = t("brand");
+  render();
+}
+
+/* ============================================================
+   5. Views
+   ============================================================ */
+function visiblePosts(){
+  return state.posts.filter(p => state.filter === "all" || p.lang === state.filter);
+}
+function postCard(p){
+  return `<a class="card" href="#/p/${encodeURIComponent(p.slug)}">
+    <div class="meta"><span>${esc(p.date || "")}</span><span class="lang-tag">${(LANG_NAMES[p.lang]||p.lang||"").slice(0,3).toUpperCase()}</span></div>
+    <h3>${esc(p.title)}</h3>
+    <p>${esc(p.excerpt || excerptOf(p.html || renderBody(p.body||"", p.format)))}</p>
+    <span class="more">${t("read")} →</span>
+  </a>`;
+}
+function viewList(){
+  const posts = visiblePosts();
+  const langButtons = [["all", t("all")], ...Object.keys(LOCALES).map(l => [l, LANG_NAMES[l]])]
+    .map(([id,label]) => `<button type="button" data-filter="${id}" aria-pressed="${state.filter===id}">${label}</button>`).join("");
+
+  return `
+  <section class="hero">
+    <p class="eyebrow">${t("latest")}</p>
+    <h1>${esc(t("brand"))}</h1>
+    <p>${state.lang === "fr"
+      ? "Notes de terrain sur l'océan, la technologie marine et les gens qui construisent sur la mer."
+      : (state.lang === "en" ? "Field notes on the ocean, marine technology and the people building on the sea."
+      : esc(t("latest")) + " — " + esc(t("brand")))}</p>
+  </section>
+  <div class="filters">${langButtons}</div>
+  ${posts.length ? `<div class="cards">${posts.map(postCard).join("")}</div>`
+                 : `<p class="empty">${t("empty")}</p>`}`;
+}
+function viewPost(slug){
+  const p = state.posts.find(x => x.slug === slug);
+  if (!p) return `<p class="empty">${t("empty")}</p><p><a class="btn" href="#/">${t("back")}</a></p>`;
+  const html = p.html || renderBody(p.body || "", p.format || "md");
+  return `<article class="post">
+    <a class="backlink" href="#/">${t("back")}</a>
+    <div class="meta"><span>${esc(p.date||"")}</span><span>${(LANG_NAMES[p.lang]||p.lang||"").toUpperCase()}</span><span>${wordCount(html)} ${t("words")}</span></div>
+    <h1>${esc(p.title)}</h1>
+    <div class="prose">${html}</div>
+  </article>`;
+}
+function wordCount(html){
+  const txt = html.replace(/<[^>]+>/g," ").trim();
+  if (!txt) return 0;
+  return txt.split(/\s+/).length;
+}
+
+/* ---- admin ---- */
+function viewLogin(){
+  return `<div class="login">
+    <h2>${t("login_title")}</h2>
+    <p>${t("login_sub")}</p>
+    <form id="login-form">
+      <label class="field"><span>${t("username")}</span><input type="text" id="uid" autocomplete="username" required></label>
+      <label class="field"><span>${t("password")}</span><input type="password" id="pwd" autocomplete="current-password" required></label>
+      <button class="btn solid" type="submit" style="width:100%;justify-content:center">${t("signin")}</button>
+      <p class="msg" id="login-msg"></p>
+    </form>
+  </div>`;
+}
+function viewAdmin(){
+  if (!state.authed) return viewLogin();
+  const editing = state.editing;
+  const list = state.posts.map(p => `
+    <div class="admin-item">
+      <span>${esc(p.title)} <small>· ${esc(p.lang||"")} · ${esc(p.date||"")}</small></span>
+      <span style="display:flex;gap:.4rem">
+        <button class="btn small" data-edit="${encodeURIComponent(p.slug)}">✎</button>
+        <button class="btn small danger" data-del="${encodeURIComponent(p.slug)}">✕</button>
+      </span>
+    </div>`).join("") || `<p class="hint">${t("empty")}</p>`;
+
+  return `
+  <div class="admin-bar">
+    <h2 style="font-size:1.5rem">${t("editor")}</h2>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <button class="btn small" id="btn-export">${t("export")}</button>
+      <label class="btn small" style="cursor:pointer">${t("import")}<input type="file" id="file-import" accept="application/json" hidden></label>
+      <button class="btn small" id="btn-logout">${t("logout")}</button>
+    </div>
+  </div>
+
+  <div class="admin-grid">
+    <div>
+      <div class="panel" style="margin-bottom:1.2rem">
+        <h4>${t("posts")}</h4>
+        <div class="admin-list">${list}</div>
+      </div>
+      <div class="panel">
+        <h4>${editing ? t("update") : t("new_post")}</h4>
+        <div class="row" style="margin-bottom:.8rem">
+          <label class="field"><span>${t("title")}</span>
+            <input type="text" id="f-title" value="${editing ? esc(editing.title) : ""}"></label>
+          <label class="field" style="flex:0 0 120px"><span>${t("lang")}</span>
+            <select id="f-lang">${Object.keys(LOCALES).map(l=>`<option value="${l}" ${editing&&editing.lang===l?"selected":""}>${l}</option>`).join("")}</select></label>
+          <label class="field" style="flex:0 0 110px"><span>${t("format")}</span>
+            <select id="f-format">
+              <option value="md" ${!editing||editing.format==="md"?"selected":""}>Markdown</option>
+              <option value="org" ${editing&&editing.format==="org"?"selected":""}>Org</option>
+            </select></label>
+        </div>
+        <label class="field"><span>${t("body")}</span>
+          <textarea id="f-body" spellcheck="false">${editing ? esc(editing.body) : ""}</textarea></label>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn solid" id="btn-save">${editing ? t("update") : t("publish")}</button>
+          ${editing ? `<button class="btn" id="btn-cancel">${t("new_post")}</button>` : ""}
+        </div>
+        <p class="msg" id="save-msg"></p>
+        <p class="hint">${t("local_note")}</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>${t("preview")}</h4>
+      <div class="prose" id="preview">${t("preview_empty")}</div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   6. Router + wiring
+   ============================================================ */
+function render(){
+  const view = document.getElementById("view");
+  const hash = location.hash.replace(/^#\/?/, "");
+  document.getElementById("brand-name").textContent = t("brand");
+
+  if (hash.startsWith("p/")){
+    view.innerHTML = viewPost(decodeURIComponent(hash.slice(2)));
+  } else if (hash.startsWith("admin")){
+    view.innerHTML = viewAdmin();
+    if (state.authed) wireAdmin(); else wireLogin();
+  } else {
+    view.innerHTML = viewList();
+    view.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => {
+      state.filter = b.dataset.filter; render();
+    }));
+  }
+  document.getElementById("foot-links").innerHTML = `<a href="#/admin" style="text-decoration:none">${t("nav_admin")}</a>`;
+}
+
+function wireLogin(){
+  const form = document.getElementById("login-form");
+  if (!form) return;
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const u = document.getElementById("uid").value.trim();
+    const p = document.getElementById("pwd").value;
+    if (u === ADMIN.user && p === ADMIN.pass){
+      state.authed = true;
+      sessionStorage.setItem(KEY_AUTH, "1");
+      render();
+    } else {
+      const msg = document.getElementById("login-msg");
+      msg.textContent = t("bad_creds");
+      msg.style.color = "var(--warm)";
+    }
+  });
+}
+
+function wireAdmin(){
+  const body = document.getElementById("f-body");
+  const preview = document.getElementById("preview");
+  const fmt = document.getElementById("f-format");
+  const update = () => {
+    if (!body) return;
+    preview.innerHTML = renderBody(body.value, fmt.value) || t("preview_empty");
+  };
+  if (body){ body.addEventListener("input", update); fmt.addEventListener("change", update); update(); }
+
+  document.getElementById("btn-logout").addEventListener("click", () => {
+    state.authed = false; sessionStorage.removeItem(KEY_AUTH); state.editing = null; render();
+  });
+
+  document.getElementById("btn-export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state.posts, null, 2)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "posts.json"; a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  const fileInput = document.getElementById("file-import");
+  if (fileInput) fileInput.addEventListener("change", () => {
+    const f = fileInput.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const incoming = JSON.parse(r.result);
+        if (!Array.isArray(incoming)) throw new Error("bad");
+        const bySlug = new Map(state.posts.map(p => [p.slug, p]));
+        incoming.forEach(p => bySlug.set(p.slug, p));
+        state.posts = [...bySlug.values()].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+        savePosts(); render();
+      } catch(e){ alert("Invalid JSON"); }
+    };
+    r.readAsText(f);
+  });
+
+  document.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => {
+    state.editing = state.posts.find(p => p.slug === decodeURIComponent(b.dataset.edit)) || null;
+    render();
+  }));
+  document.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => {
+    if (!confirm(t("confirm_del"))) return;
+    const slug = decodeURIComponent(b.dataset.del);
+    state.posts = state.posts.filter(p => p.slug !== slug);
+    savePosts(); state.editing = null; render();
+  }));
+
+  const cancel = document.getElementById("btn-cancel");
+  if (cancel) cancel.addEventListener("click", () => { state.editing = null; render(); });
+
+  document.getElementById("btn-save").addEventListener("click", () => {
+    const title = document.getElementById("f-title").value.trim();
+    const lang = document.getElementById("f-lang").value;
+    const format = document.getElementById("f-format").value;
+    const text = body.value.trim();
+    const msg = document.getElementById("save-msg");
+
+    if (!title){ msg.style.color = "var(--warm)"; msg.textContent = t("need_title"); return; }
+    if (!text){ msg.style.color = "var(--warm)"; msg.textContent = t("need_body"); return; }
+
+    const html = renderBody(text, format);
+    const slug = state.editing ? state.editing.slug : slugify(title);
+    const today = new Date().toISOString().slice(0,10);
+    const post = {
+      slug, title, lang, format, body: text, html,
+      excerpt: excerptOf(html),
+      date: state.editing ? state.editing.date : today,
+      updated: today
+    };
+    const idx = state.posts.findIndex(p => p.slug === slug);
+    if (idx >= 0) state.posts[idx] = post; else state.posts.unshift(post);
+    state.posts.sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+    savePosts();
+    msg.style.color = "var(--accent)";
+    msg.textContent = t("saved");
+    state.editing = null;
+    render();
+  });
+}
+
+/* boot */
+document.addEventListener("DOMContentLoaded", async () => {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.documentElement.lang = state.lang;
+  buildChrome();
+  setTheme(state.theme);
+  await loadPosts();
+  render();
+});
+window.addEventListener("hashchange", render);
+</script>
+</body>
+</html>

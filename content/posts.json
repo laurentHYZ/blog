@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "ports-qui-apprennent",
+    "title": "Les ports qui apprennent",
+    "lang": "fr",
+    "format": "md",
+    "date": "2026-12-01",
+    "body": "## Un port est un organisme, pas une machine\n\nUn port ne se contente pas de bouger des conteneurs : il respire au rythme des marées, des saisons et des navires. Pendant des décennies, on l'a dessiné comme une usine — flux entrant, flux sortant, rendement.\n\n> Un quai qui ne change jamais de forme est un quai qui n'a jamais regardé l'eau.\n\n### Ce que Rotterdam a compris\n\nRotterdam a passé neuf ans à rendre un bassin au fleuve. Le résultat n'est pas seulement écologique : c'est un port qui absorbe mieux les crues, qui coûte moins cher à entretenir, et qui attire des gens.\n\n- **Moins de béton** là où l'eau peut revenir\n- **Des digues qui se déplacent** au lieu de s'élever\n- **Des capitaux sur trente ans**, pas sur trois\n\n### La leçon transposable\n\nLes infrastructures qui vieillissent bien partagent une propriété : elles laissent une marge de manœuvre. Un système rigide casse ; un système souple se répare.\n\n*C'est vrai d'un port, d'un bâtiment et d'un logiciel.*\n",
+    "html": "",
+    "excerpt": ""
+  },
+  {
+    "slug": "ce-qu-un-elevage-de-saumons-sait-de-la-disponibilite",
+    "title": "Ce qu'un élevage de saumons sait de la disponibilité",
+    "lang": "fr",
+    "format": "org",
+    "date": "2026-11-24",
+    "body": "* Le capteur qui dérive\n\nDans une cage de saumons, les capteurs d'oxygène dérivent lentement. Personne ne le remarque, parce que la valeur reste plausible. On ne détecte la dérive que le jour où un plongeur descend avec un appareil neuf.\n\n#+BEGIN_SRC text\ncode : seuil_alerte = 6.5 mg/L\nréel : 5.9 mg/L\nécart : 9 % pendant onze semaines\n#+END_SRC\n\n* Alerter n'est pas surveiller\n\nUn tableau de bord qui affiche quatre-vingts alertes par jour n'informe plus personne. L'équipe a fini par ignorer le canal, puis par le couper.\n\n**La leçon** : la valeur d'une alerte dépend de sa rareté. Une alerte par mois, fiable, vaut mieux que cent par jour, incertaines.\n\n* Le correctif était humain\n\nLa panne n'était pas dans le logiciel. Elle était dans la croyance que le chiffre affiché venait de l'eau. /Un calendrier de recalibrage physique/ a réglé le problème en une matinée.\n",
+    "html": "",
+    "excerpt": ""
+  },
+  {
+    "slug": "the-quiet-economics-of-sea-cables",
+    "title": "The quiet economics of sea cables",
+    "lang": "en",
+    "format": "md",
+    "date": "2026-11-17",
+    "body": "## Ninety-nine percent of the internet\n\nAlmost everything you read crosses an ocean through a bundle of glass fibres no thicker than a garden hose. There are only a few hundred of these cables, and they are owned by consortia of carriers that rarely agree on anything else.\n\n### Who pays\n\nA cable costs roughly **$200–400 million** and lasts twenty-five years. The economics work because capacity is sold before the ship leaves port — unlike almost any other infrastructure project.\n\n- Long-haul capacity is bought in 15-year blocks\n- Repair ships cost ~$80,000 a day\n- Insurance covers fishing, not wars\n\n### Why the map matters\n\nWhere a cable lands is a political decision. A landing station turns a fishing village into a strategic asset, and a country with no landing point is a country with no redundancy.\n\n> The shortest route is rarely the cheapest, and the cheapest route is rarely the safest.\n",
+    "html": "",
+    "excerpt": ""
+  }
+]
